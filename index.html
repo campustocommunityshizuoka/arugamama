@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>あーるRあるがまま居場所 | 浜松の多世代交流コミュニティ</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 設定・変数 --- */
+        :root {
+            --primary: #F4A261;   /* 温かいオレンジ */
+            --primary-dark: #e76f51;
+            --secondary: #2A9D8F; /* 癒やしの緑 */
+            --secondary-dark: #21867a;
+            --accent: #E9C46A;    /* 元気な黄色 */
+            --text-main: #4a4a4a;
+            --text-light: #777;
+            --bg-body: #FFFDF9;
+            --white: #ffffff;
+            --shadow-card: 0 10px 30px -5px rgba(0, 0, 0, 0.08);
+            --shadow-float: 0 20px 40px -5px rgba(0, 0, 0, 0.15);
+        }
+
+        /* リセットCSS */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        
+        body {
+            font-family: 'Zen Maru Gothic', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-body);
+            margin: 0;
+            line-height: 1.8;
+            letter-spacing: 0.05em;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { margin: 0; line-height: 1.4; }
+        a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+        img { max-width: 100%; height: auto; display: block; }
+        
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- アニメーション --- */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s cubic-bezier(0.2, 1, 0.3, 1), transform 1s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+        .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* --- ヘッダー --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 0;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: 0.02em;
+            z-index: 1001; /* スマホメニューより手前に */
+        }
+
+        /* PC用ナビゲーション */
+        .pc-nav { display: block; }
+        .nav-btn {
+            background: linear-gradient(135deg, var(--secondary), #248a7d);
+            color: var(--white);
+            padding: 10px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 15px rgba(42, 157, 143, 0.4);
+            display: inline-block;
+        }
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(42, 157, 143, 0.5);
+        }
+
+        /* スマホ用ハンバーガーメニューボタン（PCでは非表示） */
+        .hamburger {
+            display: none;
+            position: relative;
+            z-index: 1001;
+            width: 30px;
+            height: 24px;
+            cursor: pointer;
+        }
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary);
+            position: absolute;
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+        .hamburger span:nth-child(1) { top: 0; }
+        .hamburger span:nth-child(2) { top: 11px; }
+        .hamburger span:nth-child(3) { bottom: 0; }
+
+        /* ハンバーガー開閉時のアニメーション */
+        .hamburger.active span:nth-child(1) { top: 11px; transform: rotate(45deg); background-color: var(--white); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { bottom: 11px; transform: rotate(-45deg); background-color: var(--white); }
+
+        /* スマホ用メニューオーバーレイ */
+        .sp-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100vh;
+            background: var(--primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: right 0.4s ease;
+            z-index: 1000;
+        }
+        .sp-nav.active { right: 0; }
+        .sp-nav a {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        /* --- ヒーローセクション --- */
+        .hero {
+            position: relative;
+            height: 100vh; /* 画面いっぱい */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            overflow: hidden;
+            padding-top: 60px; /* ヘッダー分 */
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/S__206454792.jpg'); 
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+            will-change: transform;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(244, 162, 97, 0.5));
+            z-index: -1;
+        }
+
+        .hero-content { width: 100%; }
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            margin-bottom: 24px;
+            letter-spacing: 0.1em;
+            line-height: 1.3;
+        }
+        .hero-content p {
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+
+        /* スクロールダウンアイコン */
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--white);
+            animation: bounce 2s infinite;
+            z-index: 10;
+        }
+        .scroll-down span {
+            display: block;
+            width: 20px;
+            height: 20px;
+            border-bottom: 3px solid #fff;
+            border-right: 3px solid #fff;
+            transform: rotate(45deg);
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);}
+            40% {transform: translateX(-50%) translateY(-10px);}
+            60% {transform: translateX(-50%) translateY(-5px);}
+        }
+
+        /* 波の装飾 */
+        .wave-separator {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            line-height: 0;
+            direction: ltr;
+        }
+        .wave-separator svg {
+            width: 100%;
+            height: 60px;
+            fill: var(--bg-body);
+        }
+
+        /* --- セクション共通 --- */
+        section { padding: 100px 0; position: relative; }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.4rem;
+            color: var(--secondary);
+            margin-bottom: 70px;
+            font-weight: 900;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 6px;
+            background: var(--accent);
+            margin: 15px auto 0;
+            border-radius: 10px;
+            opacity: 0.7;
+        }
+
+        /* --- ビジョン --- */
+        .vision-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+        .vision-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.4s;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.02);
+            height: 100%; /* 高さ揃え */
+        }
+        .vision-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-float); }
+        .vision-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+        .vision-num {
+            font-size: 4rem; font-weight: 900; color: #f2f2f2;
+            position: absolute; top: 10px; right: 20px; z-index: 0; line-height: 1;
+        }
+        .vision-card h3, .vision-card p { position: relative; z-index: 1; }
+        .vision-card h3 { color: var(--primary); font-size: 1.3rem; margin-bottom: 15px; }
+        .vision-card p { font-size: 0.95rem; }
+
+        /* --- ギャラリー --- */
+        .gallery-section { background-color: #fff; padding: 120px 0; }
+        .gallery-intro { text-align: center; max-width: 700px; margin: 0 auto 50px; font-size: 1.1rem; }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* PCは4列 */
+            gap: 20px;
+        }
+        .gallery-grid.photos { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+        
+        .art-card {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: transform 0.4s ease;
+            background: #fff;
+            padding: 8px;
+        }
+        .art-card:hover { transform: scale(1.05); z-index: 10; }
+        .art-card img { border-radius: 10px; width: 100%; height: auto; object-fit: cover; aspect-ratio: 3/4; }
+        
+        .photo-card img { aspect-ratio: 16/9; }
+
+        /* --- プロフィール --- */
+        .profile-container {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            background: var(--white);
+            border-radius: 40px;
+            padding: 60px;
+            box-shadow: var(--shadow-card);
+        }
+        .profile-image-box { flex: 1; text-align: center; }
+        .profile-image-box img {
+            border-radius: 30px;
+            box-shadow: 20px 20px 0 var(--accent);
+            width: 100%;
+            max-width: 350px;
+            margin: 0 auto;
+        }
+        .profile-text-box { flex: 1.5; }
+        .profile-role {
+            display: inline-block;
+            background: rgba(244, 162, 97, 0.15);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        .profile-name { font-size: 2rem; font-weight: 900; margin-bottom: 25px; }
+
+        /* --- 支援・参加 --- */
+        .support-section {
+            background: linear-gradient(180deg, var(--bg-body) 0%, #FFF3E0 100%);
+            padding-bottom: 150px;
+        }
+        .support-wrapper { display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; }
+        .support-card {
+            flex: 1;
+            min-width: 300px; max-width: 480px;
+            background: var(--white);
+            border-radius: 30px;
+            padding: 50px 40px;
+            text-align: center;
+            box-shadow: var(--shadow-float);
+            border: 1px solid rgba(255, 107, 107, 0.1);
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .support-card.volunteer { border-color: rgba(42, 157, 143, 0.1); }
+        
+        .icon-circle {
+            width: 80px; height: 80px; border-radius: 50%;
+            background: #FFE5D9; color: #FF6B6B;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; margin: 0 auto 25px; font-weight: bold;
+        }
+        .support-card.volunteer .icon-circle { background: #E0F2F1; color: var(--secondary); }
+        
+        .btn-action {
+            display: block; width: 100%; padding: 20px 0;
+            border-radius: 60px; font-weight: bold; font-size: 1.1rem;
+            margin-top: 30px; transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .btn-donate { background: #FF6B6B; color: white; }
+        .btn-donate:hover { background: #ff4747; transform: translateY(-3px); }
+        .btn-mail { background: var(--secondary); color: white; }
+        .btn-mail:hover { background: #207d71; transform: translateY(-3px); }
+
+        /* --- フッター --- */
+        footer {
+            background: #333; color: #aaa;
+            text-align: center; padding: 40px 0; font-size: 0.85rem;
+        }
+
+        /* -------------------------------------------
+           ★ここが重要：スマホ対応（レスポンシブ）
+           ------------------------------------------- */
+        @media (max-width: 768px) {
+            /* 全体の文字サイズ調整 */
+            html { font-size: 14px; }
+            .container { padding: 0 20px; }
+
+            /* ヘッダー */
+            .logo { font-size: 1.1rem; }
+            .pc-nav { display: none; } /* PCメニュー消す */
+            .hamburger { display: block; } /* ハンバーガー出す */
+
+            /* ヒーロー */
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1rem; }
+            /* スマホでパララックスは重いので固定解除 */
+            .hero-bg { background-attachment: scroll; }
+
+            /* セクション */
+            section { padding: 60px 0; }
+            .section-title { font-size: 1.8rem; margin-bottom: 40px; }
+
+            /* グリッド（1列または2列に） */
+            .vision-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .gallery-grid.photos { grid-template-columns: 1fr; }
+
+            /* プロフィール（縦並び） */
+            .profile-container {
+                flex-direction: column;
+                padding: 40px 24px;
+                gap: 30px;
+                text-align: center;
+            }
+            .profile-image-box img {
+                max-width: 260px;
+                box-shadow: 15px 15px 0 var(--accent);
+            }
+            .profile-role { margin-top: 10px; }
+
+            /* 支援カード */
+            .support-wrapper { flex-direction: column; gap: 30px; }
+            .support-card { min-width: auto; padding: 40px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <div class="logo">あーるRあるがまま居場所</div>
+            
+            <nav class="pc-nav">
+                <a href="#support" class="nav-btn">応援・参加する</a>
+            </nav>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="sp-nav" id="sp-nav">
+        <a href="#vision" onclick="closeMenu()">想いと展望</a>
+        <a href="#gallery" onclick="closeMenu()">アートギャラリー</a>
+        <a href="#profile" onclick="closeMenu()">代表プロフィール</a>
+        <a href="#support" onclick="closeMenu()">応援・参加する</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content fade-in-up">
+            <h1>ありのままの自分でいられる、<br>みんなの居場所。</h1>
+            <p>ウェルネスからウェルビーイングへ。<br>浜松から始まる、温かい心のアート。</p>
+        </div>
+        
+        <div class="wave-separator">
+            <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+
+        <div class="scroll-down"><span></span></div>
+    </section>
+
+    <section id="vision">
+        <div class="container">
+            <h2 class="section-title fade-in-up">私たちの想いと展望</h2>
+            <div class="vision-grid">
+                <div class="vision-card fade-in-up">
+                    <span class="vision-num">01</span>
+                    <h3>自己肯定感を育む</h3>
+                    <p>日本人の自己肯定感や自己効力感の低さが課題です。浜松地域から“自己受容”や“自己肯定感”にあふれる社会を創り、皆で幸せな気持ちを共有していきたいです。</p>
+                </div>
+                <div class="vision-card fade-in-up">
+                    <span class="vision-num">02</span>
+                    <h3>多世代間交流の居場所</h3>
+                    <p>コロナ禍以降希薄になった「多世代間交流」。子どもたちも大人も、好きなことや好きな人と、時には一人でも穏やかに過ごせる『居場所』を創っていきます。</p>
+                </div>
+                <div class="vision-card fade-in-up">
+                    <span class="vision-num">03</span>
+                    <h3>ウェルビーイングへ</h3>
+                    <p>親だけが抱え込まない子育てサポートと、未来を担う若者人財育成。その基本となる「心と身体の健康（ウェルネス）」を大切にします。</p>
+                </div>
+                <div class="vision-card fade-in-up">
+                    <span class="vision-num">04</span>
+                    <h3>地域と共につくる</h3>
+                    <p>行政や企業にも参加・参画・協働を呼びかけ、地域ならではの魅力を再確認し、地域力の向上に貢献します。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Children's Art Gallery</h2>
+            <p class="gallery-intro fade-in-up">子どもたちの自由な発想と、あるがままの心が表現されたアート作品たち。<br>色とりどりの個性が、私たちの居場所を彩ります。</p>
+            
+            <div class="gallery-grid">
+                <div class="art-card fade-in-up"><img src="images/S__58089480_0.jpg" alt="孔雀のアート"></div>
+                <div class="art-card fade-in-up"><img src="images/S__58089479_0.jpg" alt="鹿のアート"></div>
+                <div class="art-card fade-in-up"><img src="images/S__58089477_0.jpg" alt="虎のアート"></div>
+                <div class="art-card fade-in-up"><img src="images/S__58089478_0.jpg" alt="犬のアート"></div>
+            </div>
+            
+            <div style="margin-top: 80px;"></div>
+            
+            <h3 style="text-align:center; color:var(--primary); margin-bottom:40px; font-size: 1.5rem;" class="fade-in-up">日々の活動風景</h3>
+            <div class="gallery-grid photos">
+                <div class="art-card photo-card fade-in-up"><img src="images/S__206454791.jpg" alt="活動風景1"></div>
+                <div class="art-card photo-card fade-in-up"><img src="images/S__206454793.jpg" alt="活動風景2"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="profile">
+        <div class="container">
+            <h2 class="section-title fade-in-up">代表プロフィール</h2>
+            <div class="profile-container fade-in-up">
+                <div class="profile-image-box">
+                    <img src="images/水野久美子　顔_0.JPG" alt="水野久美子 代表">
+                </div>
+                <div class="profile-text-box">
+                    <span class="profile-role">Representative</span>
+                    <div class="profile-name">水野 久美子</div>
+                    <p>大阪市生まれ。小さい頃の夢は幼稚園の先生。その後、ケーキ屋さん、獣医と夢が変化していきながら、最終的に最初に憧れた「幼稚園の先生」の夢を叶えました。</p>
+                    <p>幼稚園へ勤めながら発達支援に携わり、「ポップチャイルド」を創設。「能力開発」「発達支援」に携わりながら認可保育園を立ち上げ、２つの保育園の経営運営を10年以上行ってきました。</p>
+                    <p style="margin-top: 20px; font-weight: bold; color: var(--primary);">現在は保育園経営から離れ、＜あーるRあるがまま居場所＞の常設を目標に、共感する仲間たちと明るく元気いっぱい活動中です！</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="support" class="support-section">
+        <div class="wave-separator" style="top: -1px; bottom: auto; transform: rotate(180deg);">
+            <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+
+        <div class="container" style="padding-top: 80px;">
+            <h2 class="section-title fade-in-up">参加・支援のお願い</h2>
+            <p style="text-align: center; margin-bottom: 60px; font-size: 1.1rem;" class="fade-in-up">奇跡的に出会えた皆さま、是非一緒に居場所づくりに参加いただき、<br>＜嬉しい、楽しい、大好き＞の穏やかな幸せを感じましょう。</p>
+            
+            <div class="support-wrapper">
+                <div class="support-card donate fade-in-up">
+                    <div class="icon-circle">¥</div>
+                    <h3>活動へのご寄付</h3>
+                    <p>居場所の常設や、体験活動を持続可能なものにするため、温かいご支援をお願いいたします。</p>
+                    <a href="#" class="btn-action btn-donate" target="_blank" rel="noopener">寄付を申し込む &raquo;</a>
+                </div>
+
+                <div class="support-card volunteer fade-in-up">
+                    <div class="icon-circle">✉</div>
+                    <h3>ボランティア・お問い合わせ</h3>
+                    <p>イベントの運営サポートや、子どもたちの見守りなど、あなたの得意なことで一緒に活動しませんか？</p>
+                    <a href="mailto:kumikumi0809@gmail.com,info@popchild.or.jp?subject=【あーるR】活動への参加・お問い合わせ&body=【お問い合わせ内容】%0D%0A※以下をご記入ください%0D%0A%0D%0Aお名前：%0D%0A%0D%0Aお電話番号：%0D%0A%0D%0Aご用件（ボランティア希望、見学希望など）：%0D%0A%0D%0Aメッセージ：%0D%0A" class="btn-action btn-mail">メールを送る &raquo;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 あーるRあるがまま居場所 All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ハンバーガーメニューの開閉処理
+        const hamburger = document.getElementById('hamburger');
+        const spNav = document.getElementById('sp-nav');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            spNav.classList.toggle('active');
+        });
+
+        // メニューリンクを押したら閉じる処理
+        function closeMenu() {
+            hamburger.classList.remove('active');
+            spNav.classList.remove('active');
+        }
+
+        // ふわっと表示するアニメーション
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const fadeElements = document.querySelectorAll('.fade-in-up');
+            fadeElements.forEach(el => observer.observe(el));
+        });
+    </script>
+
+</body>
+</html>
