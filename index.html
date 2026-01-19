@@ -3,232 +3,265 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>あーるRあるがまま居場所 | 浜松の多世代交流コミュニティ</title>
     
+    <title>あーるRあるがまま居場所 | 浜松の多世代交流・ウェルビーイングコミュニティ</title>
+    <meta name="description" content="浜松市を拠点に活動する「あーるRあるがまま居場所」。子どもから大人まで、ありのままの自分でいられる多世代交流コミュニティです。不登校支援、ウェルビーイング、アート活動を通じて、温かい居場所づくりを行っています。">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://arugamama.shizuoka-connect.com/"> <meta property="og:title" content="あーるRあるがまま居場所 | 浜松の居場所づくり">
+    <meta property="og:description" content="ありのままの自分でいられる、みんなの居場所。浜松から始まる、温かい心のアートとウェルビーイングな活動。">
+    <meta property="og:image" content="https://arugamama.shizuoka-connect.com/images/Rgamamalogo.jpg"> <meta property="og:site_name" content="あーるRあるがまま居場所">
+    <meta property="og:locale" content="ja_JP">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="あーるRあるがまま居場所">
+
+    <link rel="icon" href="images/Rgamamalogo.jpg">
+    <link rel="apple-touch-icon" href="images/Rgamamalogo.jpg">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
-
-    <style>
-        /* --- 共通設定 --- */
-        :root {
-            --primary: #F4A261;
-            --secondary: #2A9D8F;
-            --accent: #E9C46A;
-            --text-main: #4a4a4a;
-            --bg-body: #FFFDF9;
-            --white: #ffffff;
-            /* インスタグラム風の温かいグラデーション */
-            --insta-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-        }
-        *, *::before, *::after { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: 'Zen Maru Gothic', sans-serif;
-            color: var(--text-main);
-            background-color: var(--bg-body);
-            margin: 0;
-            line-height: 1.8;
-            overflow-x: hidden;
-        }
-        img { max-width: 100%; height: auto; display: block; }
-        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
-
-        /* アニメーション */
-        .fade-in-up { opacity: 0; transform: translateY(30px); transition: opacity 1s, transform 1s; }
-        .fade-in-up.visible { opacity: 1; transform: translateY(0); }
-
-        /* ヘッダー */
-        header {
-            position: fixed; top: 0; width: 100%; padding: 15px 0;
-            background: rgba(255,255,255,0.85); backdrop-filter: blur(12px);
-            z-index: 1000; box-shadow: 0 4px 20px rgba(0,0,0,0.03);
-        }
-        .header-inner { display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-size: 1.4rem; font-weight: 900; color: var(--primary); z-index: 1001; }
-        .pc-nav .nav-btn {
-            background: linear-gradient(135deg, var(--secondary), #248a7d);
-            color: var(--white); padding: 10px 28px; border-radius: 50px;
-            font-weight: 700; text-decoration: none; display: inline-block;
-        }
-        
-        /* ハンバーガーメニュー */
-        .hamburger { display: none; width: 30px; height: 24px; position: relative; z-index: 1001; cursor: pointer; }
-        .hamburger span { position: absolute; width: 100%; height: 2px; background: var(--primary); transition: 0.3s; }
-        .hamburger span:nth-child(1) { top: 0; }
-        .hamburger span:nth-child(2) { top: 11px; }
-        .hamburger span:nth-child(3) { bottom: 0; }
-        .hamburger.active span:nth-child(1) { top: 11px; transform: rotate(45deg); background: #fff; }
-        .hamburger.active span:nth-child(2) { opacity: 0; }
-        .hamburger.active span:nth-child(3) { bottom: 11px; transform: rotate(-45deg); background: #fff; }
-        
-        .sp-nav {
-            position: fixed; top: 0; right: -100%; width: 100%; height: 100vh;
-            background: var(--primary); display: flex; flex-direction: column;
-            justify-content: center; align-items: center; transition: 0.4s; z-index: 1000;
-        }
-        .sp-nav.active { right: 0; }
-        .sp-nav a { color: #fff; font-size: 1.5rem; font-weight: bold; margin: 20px 0; text-decoration: none; }
-
-        /* ヒーロー */
-        .hero { position: relative; height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; padding-top: 60px; }
-        .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('images/S__206454792.jpg') center/cover; z-index: -2; }
-        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(244,162,97,0.5)); z-index: -1; }
-        .hero h1 { font-size: 3.5rem; font-weight: 900; text-shadow: 0 4px 15px rgba(0,0,0,0.3); margin-bottom: 24px; }
-        .hero p { font-size: 1.4rem; font-weight: 700; text-shadow: 0 2px 8px rgba(0,0,0,0.5); }
-        
-        /* ★修正：矢印の位置を波の上に移動（bottomを110pxに設定） */
-        /*.scroll-down { position: absolute; bottom: 70px; left: 50%; transform: translateX(-50%); animation: bounce 2s infinite; color: #fff; z-index: 10; }
-        .scroll-down span { display: block; width: 20px; height: 20px; border-bottom: 3px solid #fff; border-right: 3px solid #fff; transform: rotate(45deg); }
-        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);} 40% {transform: translateX(-50%) translateY(-10px);} 60% {transform: translateX(-50%) translateY(-5px);} }
-        */
-        .wave-separator { position: absolute; bottom: -1px; left: 0; width: 100%; line-height: 0; }
-        .wave-separator svg { width: 100%; height: 60px; fill: var(--bg-body); }
-
-        /* セクション共通 */
-        section { padding: 100px 0; position: relative; }
-        .section-title { text-align: center; font-size: 2.4rem; color: var(--secondary); margin-bottom: 70px; font-weight: 900; }
-        .section-title::after { content: ''; display: block; width: 60px; height: 6px; background: var(--accent); margin: 15px auto 0; border-radius: 10px; opacity: 0.7; }
-
-        /* ビジョン */
-        .vision-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; }
-        .vision-card { background: #fff; padding: 40px 30px; border-radius: 24px; box-shadow: 0 10px 30px -5px rgba(0,0,0,0.08); position: relative; overflow: hidden; height: 100%; transition: 0.4s; }
-        .vision-card:hover { transform: translateY(-10px); }
-        .vision-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 6px; background: linear-gradient(90deg, var(--primary), var(--accent)); }
-        .vision-num { font-size: 4rem; font-weight: 900; color: #f2f2f2; position: absolute; top: 10px; right: 20px; z-index: 0; }
-        .vision-card h3 { color: var(--primary); font-size: 1.3rem; margin-bottom: 15px; position: relative; z-index: 1; }
-        .vision-card p { position: relative; z-index: 1; font-size: 0.95rem; }
-
-        /* ギャラリー共通 */
-        .gallery-section { background: #fff; padding: 100px 0 140px; }
-        .gallery-intro { text-align: center; max-width: 700px; margin: 0 auto 50px; }
-        
-        /* 作品ギャラリー */
-        .gallery-grid-art { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-        .art-card { border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.1); transition: 0.4s; background: #fff; padding: 8px; }
-        .art-card:hover { transform: scale(1.05); z-index: 10; }
-        .art-card img { border-radius: 10px; width: 100%; height: auto; object-fit: cover; aspect-ratio: 3/4; }
-
-        /* 活動写真（ポラロイド風） */
-        .gallery-grid-photos { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; padding: 20px; }
-        .polaroid { background: #fff; padding: 15px 15px 50px 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); transition: transform 0.3s ease; width: 300px; position: relative; }
-        .polaroid img { width: 100%; height: 220px; object-fit: cover; border: 1px solid #eee; }
-        .polaroid:nth-child(even) { transform: rotate(3deg); z-index: 1; }
-        .polaroid:nth-child(odd) { transform: rotate(-2deg); z-index: 1; }
-        .polaroid:nth-child(3n) { transform: rotate(1.5deg) translateY(-10px); }
-        .polaroid:hover { transform: scale(1.1) rotate(0deg) !important; z-index: 10; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
-        .polaroid::before { content: ''; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 100px; height: 30px; background-color: rgba(255, 255, 255, 0.5); border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 2px 5px rgba(0,0,0,0.1); z-index: 5; background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(233, 196, 106, 0.2) 10px, rgba(233, 196, 106, 0.2) 20px); }
-
-        /* プロフィール */
-        .profile-container { display: flex; align-items: center; gap: 60px; background: #fff; border-radius: 40px; padding: 60px; box-shadow: 0 10px 30px -5px rgba(0,0,0,0.08); }
-        .profile-image-box { flex: 1; text-align: center; }
-        .profile-image-box img { border-radius: 30px; box-shadow: 20px 20px 0 var(--accent); width: 100%; max-width: 350px; margin: 0 auto; }
-        .profile-text-box { flex: 1.5; }
-        .profile-role { display: inline-block; background: rgba(244,162,97,0.15); color: var(--primary); padding: 6px 16px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; margin-bottom: 15px; }
-        .profile-name { font-size: 2rem; font-weight: 900; margin-bottom: 25px; }
-
-        /* 支援 */
-        .support-section { background: linear-gradient(180deg, var(--bg-body) 0%, #FFF3E0 100%); padding-bottom: 100px; }
-        .support-wrapper { display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; margin-bottom: 80px; }
-        .support-card { flex: 1; min-width: 300px; max-width: 480px; background: #fff; border-radius: 30px; padding: 50px 40px; text-align: center; box-shadow: 0 20px 40px -5px rgba(0,0,0,0.15); border: 1px solid rgba(255,107,107,0.1); }
-        .support-card.volunteer { border-color: rgba(42,157,143,0.1); }
-        .icon-circle { width: 80px; height: 80px; border-radius: 50%; background: #FFE5D9; color: #FF6B6B; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 25px; font-weight: bold; }
-        .support-card.volunteer .icon-circle { background: #E0F2F1; color: var(--secondary); }
-        .btn-action { display: block; width: 100%; padding: 20px 0; border-radius: 60px; font-weight: bold; margin-top: 30px; transition: 0.3s; text-decoration: none; }
-        .btn-donate { background: #FF6B6B; color: #fff; }
-        .btn-donate:hover { background: #ff4747; transform: translateY(-3px); }
-        .btn-mail { background: var(--secondary); color: #fff; }
-        .btn-mail:hover { background: #207d71; transform: translateY(-3px); }
-
-        /* --- ★追加：インスタグラムセクション --- */
-        .sns-section { text-align: center; margin-top: 60px; }
-        .sns-title { font-size: 1.5rem; color: var(--text-main); margin-bottom: 30px; font-weight: 900; }
-        .sns-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
-        .sns-btn {
-            display: flex; align-items: center; justify-content: center; gap: 10px;
-            background: #fff; color: var(--text-main);
-            padding: 15px 30px; border-radius: 50px;
-            text-decoration: none; font-weight: bold;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            transition: all 0.3s; border: 2px solid transparent;
-        }
-        .sns-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.15); border-color: #f09433; }
-        .sns-icon { width: 24px; height: 24px; fill: url(#insta-gradient-color); }
-        
-        /* グラデーションテキストの装飾 */
-        .sns-label { background: var(--insta-gradient); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; }
-
-        /* フッター */
-        footer { background: #333; color: #aaa; text-align: center; padding: 40px 0; font-size: 0.85rem; }
-
-        /* スマホ対応 */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2rem; }
-            .hero-bg { background-attachment: scroll; }
-            .pc-nav { display: none; }
-            .hamburger { display: block; }
-            .vision-grid { grid-template-columns: 1fr; }
-            .gallery-grid-art { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-            .gallery-grid-photos { gap: 20px; }
-            .polaroid { width: 100%; max-width: 340px; transform: rotate(0deg) !important; }
-            .polaroid:nth-child(odd) { transform: rotate(1deg) !important; }
-            .polaroid:nth-child(even) { transform: rotate(-1deg) !important; }
-            .profile-container { flex-direction: column; padding: 40px 24px; text-align: center; }
-            .profile-image-box img { max-width: 260px; }
-            .support-wrapper { flex-direction: column; }
-            .sns-links { flex-direction: column; align-items: center; }
-            .sns-btn { width: 100%; max-width: 300px; }
-        }
-
-        /* --- トップへ戻るボタン --- */
-        .page-top {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 60px;
-            height: 60px;
-            background: var(--primary); /* テーマカラーのオレンジ */
-            color: var(--white);
-            font-size: 0.9rem;
-            font-weight: bold;
-            text-decoration: none;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-            z-index: 2000;
-            opacity: 0;          /* 最初は隠す */
-            visibility: hidden;  /* 最初は隠す */
-            transition: all 0.3s;
-            border: 2px solid white; /* 白いフチをつけてポップに */
-        }
-
-        /* 表示用のクラス */
-        .page-top.show {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        /* ホバー時の動き */
-        .page-top:hover {
-            background: var(--secondary); /* 緑色に変化 */
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-        }
-
-        /* スマホでは少し小さく */
-        @media (max-width: 768px) {
-            .page-top {
-                width: 50px;
-                height: 50px;
-                bottom: 20px;
-                right: 20px;
-                font-size: 0.8rem;
-            }
-        }
-    </style>
+    <meta name="google-site-verification" content="ceIF4aTxXfR5vmp98XAVfTczFedhNAdcffjkJj1gMNs" />
 </head>
+
+<style>
+    /* --- 共通設定 --- */
+    :root {
+        --primary: #F4A261;
+        --secondary: #2A9D8F;
+        --accent: #E9C46A;
+        --text-main: #4a4a4a;
+        --bg-body: #FFFDF9;
+        --white: #ffffff;
+        /* インスタグラム風の温かいグラデーション */
+        --insta-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+        font-family: 'Zen Maru Gothic', sans-serif;
+        color: var(--text-main);
+        background-color: var(--bg-body);
+        margin: 0;
+        line-height: 1.8;
+        overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
+
+    /* アニメーション */
+    .fade-in-up { opacity: 0; transform: translateY(30px); transition: opacity 1s, transform 1s; }
+    .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ヘッダー */
+    header {
+        position: fixed; top: 0; width: 100%; padding: 15px 0;
+        background: rgba(255,255,255,0.85); backdrop-filter: blur(12px);
+        z-index: 1000; box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; }
+    .logo {
+        font-size: 1.4rem;
+        font-weight: 900;
+        color: var(--primary);
+        z-index: 1001;
+        text-decoration: none; /* リンクの下線を消す */
+        display: flex;         /* 横並びにする */
+        align-items: center;   /* 上下中央揃え */
+        gap: 10px;             /* 画像と文字の間隔 */
+    }
+
+    /* ロゴ画像のサイズ調整 */
+    .logo img {
+        height: 50px;          /* ヘッダーに収まる高さ（調整可） */
+        width: auto;           /* 比率を保持 */
+        border-radius: 50%;    /* 丸くする場合（四角がいいなら削除） */
+        object-fit: cover;
+    }
+    .pc-nav .nav-btn {
+        background: linear-gradient(135deg, var(--secondary), #248a7d);
+        color: var(--white); padding: 10px 28px; border-radius: 50px;
+        font-weight: 700; text-decoration: none; display: inline-block;
+    }
+        
+    /* ハンバーガーメニュー */
+    .hamburger { display: none; width: 30px; height: 24px; position: relative; z-index: 1001; cursor: pointer; }
+    .hamburger span { position: absolute; width: 100%; height: 2px; background: var(--primary); transition: 0.3s; }
+    .hamburger span:nth-child(1) { top: 0; }
+    .hamburger span:nth-child(2) { top: 11px; }
+    .hamburger span:nth-child(3) { bottom: 0; }
+    .hamburger.active span:nth-child(1) { top: 11px; transform: rotate(45deg); background: #fff; }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { bottom: 11px; transform: rotate(-45deg); background: #fff; }
+        
+    .sp-nav {
+        position: fixed; top: 0; right: -100%; width: 100%; height: 100vh;
+        background: var(--primary); display: flex; flex-direction: column;
+        justify-content: center; align-items: center; transition: 0.4s; z-index: 1000;
+    }
+    .sp-nav.active { right: 0; }
+    .sp-nav a { color: #fff; font-size: 1.5rem; font-weight: bold; margin: 20px 0; text-decoration: none; }
+
+    /* ヒーロー */
+    .hero { position: relative; height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; padding-top: 60px; }
+    .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('images/S__206454792.jpg') center/cover; z-index: -2; }
+    .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(244,162,97,0.5)); z-index: -1; }
+    .hero h1 { font-size: 3.5rem; font-weight: 900; text-shadow: 0 4px 15px rgba(0,0,0,0.3); margin-bottom: 24px; }
+    .hero p { font-size: 1.4rem; font-weight: 700; text-shadow: 0 2px 8px rgba(0,0,0,0.5); }
+        
+    /* ★修正：矢印の位置を波の上に移動（bottomを110pxに設定） */
+    /*.scroll-down { position: absolute; bottom: 70px; left: 50%; transform: translateX(-50%); animation: bounce 2s infinite; color: #fff; z-index: 10; }
+    .scroll-down span { display: block; width: 20px; height: 20px; border-bottom: 3px solid #fff; border-right: 3px solid #fff; transform: rotate(45deg); }
+    @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);} 40% {transform: translateX(-50%) translateY(-10px);} 60% {transform: translateX(-50%) translateY(-5px);} }
+    */
+    .wave-separator { position: absolute; bottom: -1px; left: 0; width: 100%; line-height: 0; }
+    .wave-separator svg { width: 100%; height: 60px; fill: var(--bg-body); }
+
+    /* セクション共通 */
+    section { padding: 100px 0; position: relative; }
+    .section-title { text-align: center; font-size: 2.4rem; color: var(--secondary); margin-bottom: 70px; font-weight: 900; }
+    .section-title::after { content: ''; display: block; width: 60px; height: 6px; background: var(--accent); margin: 15px auto 0; border-radius: 10px; opacity: 0.7; }
+
+    /* ビジョン */
+    .vision-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; }
+    .vision-card { background: #fff; padding: 40px 30px; border-radius: 24px; box-shadow: 0 10px 30px -5px rgba(0,0,0,0.08); position: relative; overflow: hidden; height: 100%; transition: 0.4s; }
+    .vision-card:hover { transform: translateY(-10px); }
+    .vision-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 6px; background: linear-gradient(90deg, var(--primary), var(--accent)); }
+    .vision-num { font-size: 4rem; font-weight: 900; color: #f2f2f2; position: absolute; top: 10px; right: 20px; z-index: 0; }
+    .vision-card h3 { color: var(--primary); font-size: 1.3rem; margin-bottom: 15px; position: relative; z-index: 1; }
+    .vision-card p { position: relative; z-index: 1; font-size: 0.95rem; }
+
+    /* ギャラリー共通 */
+    .gallery-section { background: #fff; padding: 100px 0 140px; }
+    .gallery-intro { text-align: center; max-width: 700px; margin: 0 auto 50px; }
+      
+    /* 作品ギャラリー */
+    .gallery-grid-art { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .art-card { border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.1); transition: 0.4s; background: #fff; padding: 8px; }
+    .art-card:hover { transform: scale(1.05); z-index: 10; }
+    .art-card img { border-radius: 10px; width: 100%; height: auto; object-fit: cover; aspect-ratio: 3/4; }
+
+    /* 活動写真（ポラロイド風） */
+    .gallery-grid-photos { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; padding: 20px; }
+    .polaroid { background: #fff; padding: 15px 15px 50px 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); transition: transform 0.3s ease; width: 300px; position: relative; }
+    .polaroid img { width: 100%; height: 220px; object-fit: cover; border: 1px solid #eee; }
+    .polaroid:nth-child(even) { transform: rotate(3deg); z-index: 1; }
+    .polaroid:nth-child(odd) { transform: rotate(-2deg); z-index: 1; }
+    .polaroid:nth-child(3n) { transform: rotate(1.5deg) translateY(-10px); }
+    .polaroid:hover { transform: scale(1.1) rotate(0deg) !important; z-index: 10; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+    .polaroid::before { content: ''; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 100px; height: 30px; background-color: rgba(255, 255, 255, 0.5); border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 2px 5px rgba(0,0,0,0.1); z-index: 5; background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(233, 196, 106, 0.2) 10px, rgba(233, 196, 106, 0.2) 20px); }
+
+    /* プロフィール */
+    .profile-container { display: flex; align-items: center; gap: 60px; background: #fff; border-radius: 40px; padding: 60px; box-shadow: 0 10px 30px -5px rgba(0,0,0,0.08); }
+    .profile-image-box { flex: 1; text-align: center; }
+    .profile-image-box img { border-radius: 30px; box-shadow: 20px 20px 0 var(--accent); width: 100%; max-width: 350px; margin: 0 auto; }
+    .profile-text-box { flex: 1.5; }
+    .profile-role { display: inline-block; background: rgba(244,162,97,0.15); color: var(--primary); padding: 6px 16px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; margin-bottom: 15px; }
+    .profile-name { font-size: 2rem; font-weight: 900; margin-bottom: 25px; }
+
+    /* 支援 */
+    .support-section { background: linear-gradient(180deg, var(--bg-body) 0%, #FFF3E0 100%); padding-bottom: 100px; }
+    .support-wrapper { display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; margin-bottom: 80px; }
+    .support-card { flex: 1; min-width: 300px; max-width: 480px; background: #fff; border-radius: 30px; padding: 50px 40px; text-align: center; box-shadow: 0 20px 40px -5px rgba(0,0,0,0.15); border: 1px solid rgba(255,107,107,0.1); }
+    .support-card.volunteer { border-color: rgba(42,157,143,0.1); }
+    .icon-circle { width: 80px; height: 80px; border-radius: 50%; background: #FFE5D9; color: #FF6B6B; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 25px; font-weight: bold; }
+    .support-card.volunteer .icon-circle { background: #E0F2F1; color: var(--secondary); }
+    .btn-action { display: block; width: 100%; padding: 20px 0; border-radius: 60px; font-weight: bold; margin-top: 30px; transition: 0.3s; text-decoration: none; }
+    .btn-donate { background: #FF6B6B; color: #fff; }
+    .btn-donate:hover { background: #ff4747; transform: translateY(-3px); }
+    .btn-mail { background: var(--secondary); color: #fff; }
+    .btn-mail:hover { background: #207d71; transform: translateY(-3px); }
+
+    /* --- ★追加：インスタグラムセクション --- */
+    .sns-section { text-align: center; margin-top: 60px; }
+    .sns-title { font-size: 1.5rem; color: var(--text-main); margin-bottom: 30px; font-weight: 900; }
+    .sns-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    .sns-btn {
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        background: #fff; color: var(--text-main);
+        padding: 15px 30px; border-radius: 50px;
+        text-decoration: none; font-weight: bold;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: all 0.3s; border: 2px solid transparent;
+    }
+    .sns-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.15); border-color: #f09433; }
+    .sns-icon { width: 24px; height: 24px; fill: url(#insta-gradient-color); }
+        
+    /* グラデーションテキストの装飾 */
+    .sns-label { background: var(--insta-gradient); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; }
+
+    /* フッター */
+    footer { background: #333; color: #aaa; text-align: center; padding: 40px 0; font-size: 0.85rem; }
+
+    /* スマホ対応 */
+    @media (max-width: 768px) {
+        .hero h1 { font-size: 2rem; }
+        .hero-bg { background-attachment: scroll; }
+        .pc-nav { display: none; }
+        .hamburger { display: block; }
+        .vision-grid { grid-template-columns: 1fr; }
+        .gallery-grid-art { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .gallery-grid-photos { gap: 20px; }
+        .polaroid { width: 100%; max-width: 340px; transform: rotate(0deg) !important; }
+        .polaroid:nth-child(odd) { transform: rotate(1deg) !important; }
+        .polaroid:nth-child(even) { transform: rotate(-1deg) !important; }
+        .profile-container { flex-direction: column; padding: 40px 24px; text-align: center; }
+        .profile-image-box img { max-width: 260px; }
+        .support-wrapper { flex-direction: column; }
+        .sns-links { flex-direction: column; align-items: center; }
+        .sns-btn { width: 100%; max-width: 300px; }
+    }
+
+    /* --- トップへ戻るボタン --- */
+    .page-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 60px;
+        height: 60px;
+        background: var(--primary); /* テーマカラーのオレンジ */
+        color: var(--white);
+        font-size: 0.9rem;
+        font-weight: bold;
+        text-decoration: none;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        z-index: 2000;
+        opacity: 0;          /* 最初は隠す */
+        visibility: hidden;  /* 最初は隠す */
+        transition: all 0.3s;
+        border: 2px solid white; /* 白いフチをつけてポップに */
+    }
+
+    /* 表示用のクラス */
+    .page-top.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* ホバー時の動き */
+    .page-top:hover {
+        background: var(--secondary); /* 緑色に変化 */
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    /* スマホでは少し小さく */
+    @media (max-width: 768px) {
+        .page-top {
+            width: 50px;
+            height: 50px;
+            bottom: 20px;
+            right: 20px;
+            font-size: 0.8rem;
+        }
+    }
+</style>
+
 <body>
 
     <svg width="0" height="0" style="position: absolute;">
@@ -243,7 +276,10 @@
 
     <header>
         <div class="container header-inner">
-            <div class="logo">あーるRあるがまま居場所</div>
+            <a href="#top" class="logo">
+                <img src="images/Rgamamalogo.jpg" alt="あーるRあるがまま居場所" class="logo-img" loading="lazy">
+                <span>あーるRあるがまま居場所</span>
+            </a>
             <nav class="pc-nav"><a href="#support" class="nav-btn">応援・参加する</a></nav>
             <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
         </div>
@@ -357,7 +393,7 @@
                     
                     <a href="https://www.instagram.com/rr_arugamama?igsh=MWI2YWM4MXd0c2k4bQ%3D%3D&utm_source=qr" class="sns-btn" target="_blank" rel="noopener">
                         <svg class="sns-icon" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                        <span class="sns-label">個人インスタグラム</span>
+                        <span class="sns-label">個人：あるがまま講座</span>
                     </a>
                 </div>
             </div>
